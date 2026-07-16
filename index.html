@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+  <title>💖 Ask Her Out · The Complete Date</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fce4ec;
+      padding: 16px;
+      position: relative;
+    }
+
+    body.dark {
+      background: #1a1a2e;
+      color: #f0e6f0;
+    }
+
+    .app {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 56px 56px 40px 40px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 200, 200, 0.3);
+      padding: 28px 24px 32px;
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(255, 220, 220, 0.4);
+    }
+
+    body.dark .app {
+      background: rgba(30, 26, 46, 0.85);
+      border-color: #5a4a6a;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar button {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #b35c7a;
+      padding: 4px 10px;
+      border-radius: 40px;
+      transition: 0.2s;
+    }
+
+    body.dark .top-bar button {
+      color: #d9b3d9;
+    }
+
+    .top-bar button:hover {
+      background: rgba(255, 200, 200, 0.2);
+      transform: scale(1.05);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .landing-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #b3415e;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    body.dark .landing-title {
+      color: #f5b8d0;
+    }
+
+    .sub {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-bottom: 18px;
+    }
+
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 12px;
+      padding: 10px 4px 18px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      border-radius: 50px;
+    }
+
+    .carousel img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 40px;
+      scroll-snap-align: center;
+      border: 2px solid #ffb3c6;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: 0.2s;
+    }
+
+    body.dark .carousel img {
+      border-color: #7a5a7a;
+    }
+
+    .carousel img:hover {
+      transform: scale(1.02);
+    }
+
+    .cafe-row {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin: 16px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .cafe-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 230, 230, 0.25);
+      padding: 12px 16px;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 200, 200, 0.25);
+      flex: 1 0 80px;
+    }
+
+    body.dark .cafe-item {
+      background: rgba(60, 40, 70, 0.3);
+      border-color: #5a4a5a;
+    }
+
+    .cafe-item i {
+      font-size: 2.2rem;
+      color: #a65a6a;
+    }
+
+    body.dark .cafe-item i {
+      color: #d9a0b0;
+    }
+
+    .cafe-item a {
+      font-size: 0.75rem;
+      text-decoration: none;
+      background: #b3415e;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+
+    body.dark .cafe-item a {
+      background: #6a4a7a;
+      color: #f0e0f0;
+    }
+
+    .cafe-item a:hover {
+      background: #8f2e4a;
+      transform: scale(1.02);
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 18px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08);
+      transition: all 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 120px;
+      justify-content: center;
+    }
+
+    .btn-yes {
+      background: #ff8a9e;
+      color: #2d1a22;
+      border: 1px solid #ffb3c0;
+    }
+
+    body.dark .btn-yes {
+      background: #b35a7a;
+      color: #fce4ec;
+      border-color: #d98a9a;
+    }
+
+    .btn-no {
+      background: #b0b0b0;
+      color: #2d2d2d;
+      border: 1px solid #ccc;
+      position: relative;
+    }
+
+    body.dark .btn-no {
+      background: #4a4a5a;
+      color: #e0d0e0;
+      border-color: #6a5a6a;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-secondary {
+      background: #b0a0b0;
+      border: 1px solid #ccc;
+      color: #2d2d2d;
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    body.dark .btn-secondary {
+      background: #4a3a5a;
+      border-color: #6a5a6a;
+      color: #e0d0e0;
+    }
+
+    .planner-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .planner-grid input,
+    .planner-grid select {
+      flex: 1 0 120px;
+      padding: 12px 16px;
+      border-radius: 60px;
+      border: 1px solid #dbb0b0;
+      background: rgba(255, 240, 240, 0.3);
+      backdrop-filter: blur(2px);
+      font-size: 0.95rem;
+      color: #3a2a2a;
+    }
+
+    body.dark .planner-grid input,
+    body.dark .planner-grid select {
+      background: rgba(40, 30, 50, 0.4);
+      border-color: #6a4a5a;
+      color: #e0d0e0;
+    }
+
+    .notes-field {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #dbb0b0;
+      background: rgba(255, 240, 240, 0.3);
+      backdrop-filter: blur(2px);
+      font-size: 0.95rem;
+      color: #3a2a2a;
+      margin: 6px 0 12px;
+      resize: vertical;
+    }
+
+    body.dark .notes-field {
+      background: rgba(40, 30, 50, 0.4);
+      border-color: #6a4a5a;
+      color: #e0d0e0;
+    }
+
+    .notes-field::placeholder {
+      color: #8a6a6a;
+    }
+
+    body.dark .notes-field::placeholder {
+      color: #b098b0;
+    }
+
+    .love-letter {
+      margin-top: 14px;
+      background: rgba(255, 220, 220, 0.25);
+      padding: 14px 18px;
+      border-radius: 40px;
+      border-left: 6px solid #ff6f8a;
+      font-style: italic;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: 0.3s ease;
+      max-height: 0;
+      overflow: hidden;
+      font-size: 1rem;
+    }
+
+    .love-letter.show {
+      opacity: 1;
+      transform: scale(1);
+      max-height: 200px;
+      padding: 14px 18px;
+      margin-bottom: 6px;
+    }
+
+    body.dark .love-letter {
+      background: rgba(70, 50, 70, 0.3);
+      border-left-color: #b86a8a;
+    }
+
+    .countdown-badge {
+      font-size: 1rem;
+      font-weight: 600;
+      background: rgba(255, 200, 200, 0.15);
+      padding: 8px 18px;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 6px 0 4px;
+      border: 1px solid #f0b0b0;
+    }
+
+    body.dark .countdown-badge {
+      border-color: #6a4a6a;
+    }
+
+    .confirmation-card {
+      background: rgba(255, 230, 230, 0.2);
+      border-radius: 40px;
+      padding: 20px;
+      margin: 12px 0;
+      border: 1px solid #ffb3c0;
+      text-align: left;
+    }
+
+    body.dark .confirmation-card {
+      border-color: #7a5a7a;
+      background: rgba(50, 40, 60, 0.3);
+    }
+
+    .flex-center {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== DIALER STYLES (from Minimal Dialer V2) ========== */
+    :root {
+      --dialer-bg: transparent;
+      --key-bg: rgba(255, 255, 255, 0.08);
+      --key-active: rgba(255, 255, 255, 0.18);
+      --green-acc: #1ed760;
+      --text-main: #1a1a2e;
+      --text-sub: #6c6c6c;
+    }
+
+    body.dark {
+      --text-main: #f0e6f0;
+      --text-sub: #9a8a9a;
+      --key-bg: rgba(255, 255, 255, 0.06);
+      --key-active: rgba(255, 255, 255, 0.15);
+    }
+
+    .dialer-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 0 12px;
+      position: relative;
+    }
+
+    /* Display Area */
+    .dialer-display-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 12px;
+      align-items: center;
+    }
+
+    .dialer-input-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 12px;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+      padding-bottom: 10px;
+    }
+
+    body.dark .dialer-input-wrapper {
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* New input-based display */
+    #dialer-number-display {
+      font-size: 2.6rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-align: center;
+      min-height: 50px;
+      flex: 1;
+      color: var(--text-main);
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 100%;
+      caret-color: var(--green-acc);
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    #dialer-number-display::placeholder {
+      color: var(--text-sub);
+      font-weight: 300;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
+    #dialer-number-display:focus {
+      outline: none;
+    }
+
+    .dialer-delete-btn {
+      background: transparent;
+      border: none;
+      color: #4a4a4a;
+      font-size: 1.6rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.1s;
+      flex-shrink: 0;
+    }
+
+    body.dark .dialer-delete-btn {
+      color: #8a7a8a;
+    }
+
+    .dialer-delete-btn:active {
+      background: var(--key-active);
+      color: var(--text-main);
+    }
+
+    /* Keypad */
+    .dialer-keypad {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 12px 0 14px;
+    }
+
+    .dialer-row {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .dialer-key {
+      background: var(--key-bg);
+      border: none;
+      color: var(--text-main);
+      font-size: 2rem;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .dialer-key:active {
+      background: var(--key-active);
+    }
+
+    .dialer-key span.dialer-sub {
+      font-size: 0.65rem;
+      color: var(--text-sub);
+      margin-top: -4px;
+    }
+
+    .dialer-key-action {
+      font-size: 2rem;
+      font-weight: 300;
+    }
+
+    /* Call Button (Squircle) */
+    .dialer-call-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .dialer-call-btn {
+      width: 76px;
+      height: 76px;
+      border-radius: 24px;
+      background: var(--green-acc);
+      border: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(30, 215, 96, 0.3);
+      transition: transform 0.15s;
+      touch-action: manipulation;
+    }
+
+    .dialer-call-btn:active {
+      transform: scale(0.92);
+    }
+
+    .dialer-call-btn svg {
+      width: 34px;
+      height: 34px;
+      fill: #121212;
+      margin-top: 2px;
+    }
+
+    body.dark .dialer-call-btn svg {
+      fill: #1a1a2e;
+    }
+
+    /* Custom Modal Overlay (Replaces browser confirm) */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1e1e1e;
+      padding: 30px 25px;
+      width: 85%;
+      max-width: 350px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    body.dark .modal-box {
+      background: #2a2a3a;
+    }
+
+    .modal-box h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .modal-box p {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-btn {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 500;
+      width: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      touch-action: manipulation;
+    }
+
+    .modal-btn:active {
+      opacity: 0.8;
+    }
+
+    .modal-btn-open {
+      background: var(--green-acc);
+      color: #121212;
+    }
+
+    .modal-btn-call {
+      background: #333;
+      color: #fff;
+    }
+
+    body.dark .modal-btn-call {
+      background: #444;
+    }
+
+    .modal-btn-close {
+      background: transparent;
+      color: #555;
+      font-size: 0.9rem;
+      padding: 10px;
+      margin-top: 5px;
+    }
+
+    body.dark .modal-btn-close {
+      color: #7a7a7a;
+    }
+
+    /* ====== END DIALER STYLES ====== */
+
+    #hearts-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    @media (max-width: 500px) {
+      .app { padding: 20px 14px; }
+      .landing-title { font-size: 2.2rem; }
+      .btn { padding: 12px 20px; font-size: 1.1rem; min-width: 90px; }
+      .carousel img { width: 70px; height: 70px; }
+      .cafe-item i { font-size: 1.8rem; }
+      .planner-grid input,
+      .planner-grid select { flex: 1 0 100px; }
+      .dialer-key {
+        width: 58px;
+        height: 58px;
+        font-size: 1.7rem;
+      }
+      .dialer-call-btn {
+        width: 66px;
+        height: 66px;
+        border-radius: 20px;
+      }
+      .dialer-call-btn svg {
+        width: 30px;
+        height: 30px;
+      }
+      #dialer-number-display {
+        font-size: 2rem;
+        min-height: 40px;
+      }
+      .dialer-keypad {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .dialer-key {
+        width: 48px;
+        height: 48px;
+        font-size: 1.4rem;
+      }
+      .dialer-key span.dialer-sub {
+        font-size: 0.5rem;
+      }
+      .dialer-call-btn {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+      }
+      .dialer-call-btn svg {
+        width: 26px;
+        height: 26px;
+      }
+      #dialer-number-display {
+        font-size: 1.6rem;
+        min-height: 35px;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="hearts-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app" id="app">
+    <div class="top-bar">
+      <button id="themeToggle"><i class="fas fa-moon"></i></button>
+      <button id="muteToggle"><i class="fas fa-volume-up"></i></button>
+    </div>
+
+    <!-- ========== SCREEN 1: LANDING ========== -->
+    <div class="screen active" id="landingScreen">
+      <div class="landing-title">💖 Coffee & You?</div>
+      <div class="sub">✨ "I'd love to get to know you over coffee!"</div>
+      <div class="carousel">
+        <img src="https://picsum.photos/id/20/200/200" alt="cafe1" />
+        <img src="https://picsum.photos/id/30/200/200" alt="cafe2" />
+        <img src="https://picsum.photos/id/40/200/200" alt="cafe3" />
+        <img src="https://picsum.photos/id/50/200/200" alt="cafe4" />
+      </div>
+      <div class="cafe-row">
+        <div class="cafe-item">
+          <i class="fas fa-coffee"></i>
+          <a href="https://maps.google.com/maps?q=Starbucks+Central" target="_blank"><i class="fas fa-map-pin"></i> Map</a>
+        </div>
+        <div class="cafe-item">
+          <i class="fas fa-mug-saucer"></i>
+          <a href="https://maps.google.com/maps?q=local+coffee+shop" target="_blank"><i class="fas fa-map-pin"></i> Map</a>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-yes" id="yesBtn"><i class="fas fa-check-circle"></i> Yes</button>
+        <button class="btn btn-no" id="noBtn"><i class="fas fa-times-circle"></i> No</button>
+      </div>
+      <div class="countdown-badge" id="countdownDisplay">⏳ 2d 14h 30m</div>
+    </div>
+
+    <!-- ========== SCREEN 2: COFFEE DATE INVITE ========== -->
+    <div class="screen" id="coffeeInviteScreen">
+      <h2 style="color:#b3415e; font-size:2.2rem;">☕ Let's meet for a coffee date!</h2>
+      <p style="font-size:1.1rem; margin: 8px 0 18px;">You said YES! Now let's plan the perfect moment.</p>
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <button class="btn btn-yes" id="planDateBtn"><i class="fas fa-calendar-plus"></i> Let's Plan</button>
+        <button class="btn-secondary" id="backToLandingFromInvite"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+
+    <!-- ========== SCREEN 3: DATE & TIME PICKER ========== -->
+    <div class="screen" id="dateTimeScreen">
+      <h2 style="color:#b3415e;">📅 Pick the date & time</h2>
+      <div class="planner-grid">
+        <input type="date" id="datePicker" value="2026-07-20" />
+        <input type="time" id="timePicker" value="18:00" />
+      </div>
+      <div class="flex-center" style="margin: 12px 0;">
+        <button class="btn btn-yes" id="nextToContactBtn" style="padding:12px 28px; font-size:1.1rem;"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn-secondary" id="backToInviteFromDateTime"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+
+    <!-- ========== SCREEN 4: CONTACT & DIALER ========== -->
+    <div class="screen" id="contactScreen">
+      <h2 style="color:#b3415e;">📞 Let's get in touch</h2>
+      <p style="margin: 4px 0 10px;">Call me to confirm – I'll be waiting!</p>
+
+      <!-- === DIALER === -->
+      <div class="dialer-container">
+        <!-- Display -->
+        <div class="dialer-display-area">
+          <div class="dialer-input-wrapper">
+            <input id="dialer-number-display" type="tel" inputmode="numeric" placeholder="Enter number" autocomplete="off" spellcheck="false" />
+            <button class="dialer-delete-btn" onclick="dialerClearDigit()" aria-label="Delete">⌫</button>
+          </div>
+        </div>
+
+        <!-- Keypad -->
+        <div class="dialer-keypad">
+          <div class="dialer-row">
+            <button class="dialer-key" onclick="dialerAddDigit('1')">1<span class="dialer-sub"></span></button>
+            <button class="dialer-key" onclick="dialerAddDigit('2')">2<span class="dialer-sub">ABC</span></button>
+            <button class="dialer-key" onclick="dialerAddDigit('3')">3<span class="dialer-sub">DEF</span></button>
+          </div>
+          <div class="dialer-row">
+            <button class="dialer-key" onclick="dialerAddDigit('4')">4<span class="dialer-sub">GHI</span></button>
+            <button class="dialer-key" onclick="dialerAddDigit('5')">5<span class="dialer-sub">JKL</span></button>
+            <button class="dialer-key" onclick="dialerAddDigit('6')">6<span class="dialer-sub">MNO</span></button>
+          </div>
+          <div class="dialer-row">
+            <button class="dialer-key" onclick="dialerAddDigit('7')">7<span class="dialer-sub">PQRS</span></button>
+            <button class="dialer-key" onclick="dialerAddDigit('8')">8<span class="dialer-sub">TUV</span></button>
+            <button class="dialer-key" onclick="dialerAddDigit('9')">9<span class="dialer-sub">WXYZ</span></button>
+          </div>
+          <div class="dialer-row">
+            <button class="dialer-key dialer-key-action" onclick="dialerAddDigit('*')">*</button>
+            <button class="dialer-key" onclick="dialerAddDigit('0')">0<span class="dialer-sub">+</span></button>
+            <button class="dialer-key dialer-key-action" onclick="dialerAddDigit('#')">#</button>
+          </div>
+        </div>
+
+        <!-- Call Button -->
+        <div class="dialer-call-wrapper">
+          <button class="dialer-call-btn" onclick="dialerOnCallPress()">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- === END DIALER === -->
+
+      <div class="flex-center" style="margin: 6px 0 4px;">
+        <button class="btn btn-yes" id="nextToPicnicBtn" style="padding:12px 28px; font-size:1.1rem;"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn-secondary" id="backToDateTimeFromContact"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+
+    <!-- ========== SCREEN 5: WATERFALL PICNIC OPTION & PLANNER ========== -->
+    <div class="screen" id="picnicPlannerScreen">
+      <h2 style="color:#b3415e;">🌿 Waterfall Picnic or Coffee?</h2>
+      <p style="margin-bottom: 10px;">Choose your adventure – or both!</p>
+      <div class="cafe-row" style="margin: 6px 0 16px;">
+        <div class="cafe-item" style="flex:1;">
+          <i class="fas fa-coffee" style="font-size:2.5rem;"></i>
+          <label style="font-size:0.9rem;"><input type="radio" name="dateType" value="Coffee Date" checked /> Coffee Date</label>
+        </div>
+        <div class="cafe-item" style="flex:1;">
+          <i class="fas fa-water" style="font-size:2.5rem;"></i>
+          <label style="font-size:0.9rem;"><input type="radio" name="dateType" value="Waterfall Picnic" /> Waterfall Picnic</label>
+        </div>
+      </div>
+      <input class="notes-field" type="text" id="picnicNote" placeholder="📝 Add a special note for our date..." />
+      <div class="flex-center" style="margin: 8px 0 12px;">
+        <button class="btn btn-yes" id="finalConfirmBtn" style="padding:12px 28px;"><i class="fas fa-check"></i> Confirm Everything</button>
+        <button class="btn-secondary" id="backToContactFromPicnic"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+      <div id="finalConfirmation" class="confirmation-card" style="display:none;">
+        <i class="fas fa-heart" style="color:#ff4d6d;"></i> <strong>Perfect!</strong> 
+        <span id="finalDetails">We'll meet for Coffee Date on July 20 at 6:00 PM. I'll call you!</span>
+        <div style="margin-top:6px; font-size:0.9rem;">📍 <a href="#" id="finalMapLink" target="_blank" style="color:#b3415e;">Open in Google Maps</a></div>
+      </div>
+      <!-- Hidden love letter appears on final confirm -->
+      <div class="love-letter" id="loveLetterFinal">💌 Can't wait to see you! This will be magical ✨</div>
+    </div>
+
+    <audio id="bgAudio" loop preload="none">
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- ====== CUSTOM MODAL (for dialer) ====== -->
+  <div class="modal-overlay" id="dialerModal">
+    <div class="modal-box">
+      <h2>📞 Call Actions</h2>
+      <p>Choose how you want to initiate this call.</p>
+      <div class="modal-buttons">
+        <button class="modal-btn modal-btn-open" onclick="dialerOpenStoreApp()">Open Play Store App</button>
+        <button class="modal-btn modal-btn-call" onclick="dialerTriggerNativeCall()">Call with SIM Selector</button>
+        <button class="modal-btn modal-btn-close" onclick="dialerCloseModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- DOM refs -----
+      const screens = {
+        landing: document.getElementById('landingScreen'),
+        invite: document.getElementById('coffeeInviteScreen'),
+        dateTime: document.getElementById('dateTimeScreen'),
+        contact: document.getElementById('contactScreen'),
+        picnic: document.getElementById('picnicPlannerScreen')
+      };
+
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const planDateBtn = document.getElementById('planDateBtn');
+      const backToLandingFromInvite = document.getElementById('backToLandingFromInvite');
+      const nextToContactBtn = document.getElementById('nextToContactBtn');
+      const backToInviteFromDateTime = document.getElementById('backToInviteFromDateTime');
+      const nextToPicnicBtn = document.getElementById('nextToPicnicBtn');
+      const backToDateTimeFromContact = document.getElementById('backToDateTimeFromContact');
+      const finalConfirmBtn = document.getElementById('finalConfirmBtn');
+      const backToContactFromPicnic = document.getElementById('backToContactFromPicnic');
+      const themeToggle = document.getElementById('themeToggle');
+      const muteToggle = document.getElementById('muteToggle');
+      const audio = document.getElementById('bgAudio');
+      const countdownEl = document.getElementById('countdownDisplay');
+      const datePicker = document.getElementById('datePicker');
+      const timePicker = document.getElementById('timePicker');
+      const finalDetails = document.getElementById('finalDetails');
+      const finalMapLink = document.getElementById('finalMapLink');
+      const finalConfirmation = document.getElementById('finalConfirmation');
+      const loveLetterFinal = document.getElementById('loveLetterFinal');
+      const picnicNote = document.getElementById('picnicNote');
+
+      // ----- Screen navigation -----
+      function showScreen(id) {
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+      }
+
+      yesBtn.addEventListener('click', () => {
+        showScreen('coffeeInviteScreen');
+        startConfetti(120);
+        setTimeout(stopConfetti, 5000);
+      });
+
+      planDateBtn.addEventListener('click', () => showScreen('dateTimeScreen'));
+      backToLandingFromInvite.addEventListener('click', () => showScreen('landingScreen'));
+      nextToContactBtn.addEventListener('click', () => {
+        showScreen('contactScreen');
+        // Focus the dialer input when the contact screen appears
+        setTimeout(() => {
+          document.getElementById('dialer-number-display').focus();
+        }, 300);
+      });
+      backToInviteFromDateTime.addEventListener('click', () => showScreen('coffeeInviteScreen'));
+      nextToPicnicBtn.addEventListener('click', () => showScreen('picnicPlannerScreen'));
+      backToDateTimeFromContact.addEventListener('click', () => showScreen('dateTimeScreen'));
+      backToContactFromPicnic.addEventListener('click', () => showScreen('contactScreen'));
+
+      // ----- Theme -----
+      let dark = false;
+      themeToggle.addEventListener('click', () => {
+        dark = !dark;
+        document.body.classList.toggle('dark', dark);
+        themeToggle.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      });
+
+      // ----- Audio -----
+      let muted = false;
+      audio.volume = 0.25;
+      const playAudio = () => { if (!muted) audio.play().catch(() => {}); };
+      document.addEventListener('click', playAudio, { once: true });
+      muteToggle.addEventListener('click', () => {
+        muted = !muted;
+        if (muted) { audio.pause(); muteToggle.innerHTML = '<i class="fas fa-volume-mute"></i>'; }
+        else { audio.play().catch(() => {}); muteToggle.innerHTML = '<i class="fas fa-volume-up"></i>'; }
+      });
+
+      // ----- Countdown (initial) -----
+      const target = new Date();
+      target.setDate(target.getDate() + 2);
+      target.setHours(18, 0, 0, 0);
+      function updateCountdown() {
+        const now = new Date();
+        let diff = (target - now) / 1000;
+        if (diff <= 0) { countdownEl.textContent = '🎉 Today is the day!'; return; }
+        const d = Math.floor(diff / 86400); diff -= d * 86400;
+        const h = Math.floor(diff / 3600); diff -= h * 3600;
+        const m = Math.floor(diff / 60);
+        countdownEl.textContent = `⏳ ${d}d ${h}h ${m}m`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+
+      // ----- Confetti -----
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const ctxC = confettiCanvas.getContext('2d');
+      let confettiPieces = [], confettiRunning = false;
+      function resizeC() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+      window.addEventListener('resize', resizeC);
+      resizeC();
+
+      class CPiece {
+        constructor() {
+          this.x = Math.random() * confettiCanvas.width;
+          this.y = Math.random() * confettiCanvas.height - confettiCanvas.height;
+          this.w = Math.random() * 10 + 5; this.h = Math.random() * 6 + 3;
+          this.color = `hsl(${Math.random()*360}, 80%, 60%)`;
+          this.vx = (Math.random() - 0.5) * 2; this.vy = Math.random() * 3 + 1.5;
+          this.rot = Math.random() * 360; this.rotSpeed = (Math.random() - 0.5) * 6;
+        }
+        update() {
+          this.x += this.vx + Math.sin(this.y * 0.01) * 0.3;
+          this.y += this.vy; this.rot += this.rotSpeed;
+          if (this.y > confettiCanvas.height + 50) { this.y = -20; this.x = Math.random() * confettiCanvas.width; this.vy = Math.random() * 3 + 1.5; }
+        }
+        draw(ctx) {
+          ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.rot * Math.PI / 180);
+          ctx.fillStyle = this.color; ctx.shadowColor = 'rgba(255,200,200,0.2)'; ctx.shadowBlur = 6;
+          ctx.fillRect(-this.w/2, -this.h/2, this.w, this.h); ctx.restore();
+        }
+      }
+
+      function startConfetti(count = 140) {
+        if (confettiRunning) return;
+        confettiRunning = true;
+        confettiPieces = [];
+        for (let i = 0; i < count; i++) confettiPieces.push(new CPiece());
+        animateConfetti();
+      }
+      function animateConfetti() {
+        if (!confettiRunning) return;
+        ctxC.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach(p => { p.update(); p.draw(ctxC); });
+        requestAnimationFrame(animateConfetti);
+      }
+      function stopConfetti() { confettiRunning = false; ctxC.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); confettiPieces = []; }
+
+      // ----- Floating hearts -----
+      const heartsCanvas = document.getElementById('hearts-canvas');
+      const ctxH = heartsCanvas.getContext('2d');
+      let hearts = [];
+      function resizeH() { heartsCanvas.width = window.innerWidth; heartsCanvas.height = window.innerHeight; }
+      window.addEventListener('resize', resizeH);
+      resizeH();
+
+      class Heart {
+        constructor() {
+          this.x = Math.random() * heartsCanvas.width;
+          this.y = Math.random() * heartsCanvas.height - heartsCanvas.height;
+          this.size = Math.random() * 18 + 12; this.speed = Math.random() * 1.2 + 0.6;
+          this.opacity = Math.random() * 0.4 + 0.3; this.wobble = Math.random() * 0.02;
+        }
+        update() {
+          this.y += this.speed; this.x += Math.sin(this.y * this.wobble) * 0.5;
+          if (this.y > heartsCanvas.height + 40) { this.y = -20; this.x = Math.random() * heartsCanvas.width; }
+        }
+        draw(ctx) {
+          ctx.save(); ctx.globalAlpha = this.opacity;
+          ctx.font = `${this.size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#ff4d6d'; ctx.shadowColor = '#ffb3c6'; ctx.shadowBlur = 15;
+          ctx.fillText('❤️', this.x, this.y); ctx.restore();
+        }
+      }
+      function initHearts(count = 28) {
+        hearts = [];
+        for (let i = 0; i < count; i++) { const h = new Heart(); h.y = Math.random() * heartsCanvas.height; hearts.push(h); }
+      }
+      initHearts();
+      function animateHearts() {
+        ctxH.clearRect(0, 0, heartsCanvas.width, heartsCanvas.height);
+        hearts.forEach(h => { h.update(); h.draw(ctxH); });
+        requestAnimationFrame(animateHearts);
+      }
+      animateHearts();
+
+      // ----- NO button (escaping) -----
+      const msgs = ['😅 Are you sure?', '😂 Nope!', '🤔 Try again?', '😏 Not so fast!', '🙈 Oops!', '😜 Missed!', '🤭 You can\'t!', '😘 Keep trying~'];
+      let noIdx = 0;
+      noBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        noIdx = (noIdx + 1) % msgs.length;
+        noBtn.innerHTML = `<i class="fas fa-times-circle"></i> ${msgs[noIdx]}`;
+        const maxX = window.innerWidth - 160, maxY = window.innerHeight - 100;
+        let nx = Math.random() * maxX, ny = Math.random() * maxY;
+        nx = Math.min(Math.max(nx, 20), maxX); ny = Math.min(Math.max(ny, 80), maxY);
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = nx + 'px'; noBtn.style.top = ny + 'px';
+        noBtn.style.zIndex = '9999';
+        noBtn.style.transform = 'scale(0.9)';
+        setTimeout(() => noBtn.style.transform = '', 80);
+      });
+
+      // ============================================================
+      // ====== DIALER LOGIC with real-time input support ======
+      // ============================================================
+
+      const dialerInput = document.getElementById('dialer-number-display');
+      let dialerNumber = '';
+
+      // Update display from dialerNumber
+      function dialerUpdateDisplay() {
+        dialerInput.value = dialerNumber;
+      }
+
+      // Add a digit (called from keypad buttons)
+      function dialerAddDigit(digit) {
+        dialerNumber += digit;
+        dialerUpdateDisplay();
+        if (navigator.vibrate) navigator.vibrate(10);
+      }
+
+      // Clear last digit (called from delete button)
+      function dialerClearDigit() {
+        dialerNumber = dialerNumber.slice(0, -1);
+        dialerUpdateDisplay();
+        if (navigator.vibrate) navigator.vibrate(10);
+      }
+
+      // Real-time input handler – syncs the input field with dialerNumber
+      dialerInput.addEventListener('input', function(e) {
+        // Allow only digits, +, *, # and spaces (for formatting)
+        let raw = this.value;
+        // Keep only allowed characters: 0-9, +, *, #, and space (for readability)
+        let filtered = raw.replace(/[^0-9+*#\s]/g, '');
+        if (filtered !== raw) {
+          this.value = filtered;
+        }
+        dialerNumber = filtered;
+      });
+
+      // Handle keyboard: Enter key triggers call, Backspace handled naturally by input
+      dialerInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          dialerOnCallPress();
+        }
+        // Backspace is handled natively by the input field
+      });
+
+      // Focus the input when the contact screen is shown (done in navigation)
+
+      // Modal functions
+      function dialerOnCallPress() {
+        const num = dialerInput.value.trim();
+        if (num.length === 0) {
+          // Shake or subtle feedback? Just return.
+          dialerInput.style.borderColor = '#ff6b6b';
+          setTimeout(() => dialerInput.style.borderColor = '', 500);
+          return;
+        }
+        document.getElementById('dialerModal').classList.add('show');
+      }
+
+      function dialerCloseModal() {
+        document.getElementById('dialerModal').classList.remove('show');
+      }
+
+      function dialerOpenStoreApp() {
+        dialerCloseModal();
+        window.location.href = 'market://details?id=com.google.android.dialer';
+      }
+
+      function dialerTriggerNativeCall() {
+        dialerCloseModal();
+        const num = dialerInput.value.trim();
+        if (num.length > 0) {
+          window.location.href = 'tel:' + num;
+        }
+      }
+
+      // Close modal on backdrop click
+      document.getElementById('dialerModal').addEventListener('click', function(e) {
+        if (e.target === this) dialerCloseModal();
+      });
+
+      // Init display - start empty
+      dialerNumber = '';
+      dialerUpdateDisplay();
+
+      // Make functions globally accessible for onclick attributes
+      window.dialerAddDigit = dialerAddDigit;
+      window.dialerClearDigit = dialerClearDigit;
+      window.dialerOnCallPress = dialerOnCallPress;
+      window.dialerCloseModal = dialerCloseModal;
+      window.dialerOpenStoreApp = dialerOpenStoreApp;
+      window.dialerTriggerNativeCall = dialerTriggerNativeCall;
+
+      // ============================================================
+      // ====== FINAL CONFIRMATION ======
+      // ============================================================
+
+      finalConfirmBtn.addEventListener('click', () => {
+        const date = datePicker.value || '2026-07-20';
+        const time = timePicker.value || '18:00';
+        const type = document.querySelector('input[name="dateType"]:checked');
+        const dateType = type ? type.value : 'Coffee Date';
+        const note = picnicNote.value.trim();
+        const displayDate = new Date(date + 'T' + time);
+        const dateStr = displayDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const timeStr = displayDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        finalDetails.textContent = `We'll meet for ${dateType} on ${dateStr} at ${timeStr}. I'll call you!`;
+        const mapQuery = dateType === 'Waterfall Picnic' ? 'waterfall+park' : 'coffee+shop';
+        finalMapLink.href = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}`;
+        finalConfirmation.style.display = 'block';
+        loveLetterFinal.classList.add('show');
+        loveLetterFinal.textContent = note ? `💌 "${note}" – Can't wait! ✨` : '💌 Can\'t wait to see you! This will be magical ✨';
+        startConfetti(160);
+        setTimeout(stopConfetti, 7000);
+        const newTarget = new Date(date + 'T' + time);
+        if (!isNaN(newTarget)) {
+          const diff = (newTarget - Date.now()) / 1000;
+          if (diff > 0) {
+            const d = Math.floor(diff / 86400); const h = Math.floor((diff % 86400) / 3600); const m = Math.floor((diff % 3600) / 60);
+            countdownEl.textContent = `⏳ ${d}d ${h}h ${m}m`;
+          } else countdownEl.textContent = '🎉 Today is the day!';
+        }
+      });
+
+      // ----- Pre-fill map link (initial) -----
+      finalMapLink.href = 'https://maps.google.com/maps?q=coffee+shop';
+
+      console.log('💖 Ask Her Out – with real-time dialer & SIM selector!');
+    })();
+  </script>
+<script src="script.js"></script>
+</body>
+</html>
